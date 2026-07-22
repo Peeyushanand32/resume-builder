@@ -1,0 +1,332 @@
+<!DOCTYPE html><html lang="en" class="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">try{
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#606366",
+                        "on-primary-fixed": "#00174d",
+                        "surface": "#f9f9ff",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#434654",
+                        "surface-tint": "#1353d8",
+                        "surface-bright": "#f9f9ff",
+                        "error-container": "#ffdad6",
+                        "on-background": "#151c27",
+                        "surface-container-low": "#f0f3ff",
+                        "inverse-on-surface": "#ebf1ff",
+                        "on-tertiary-fixed": "#141b2b",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#44474a",
+                        "background": "#f9f9ff",
+                        "on-tertiary-container": "#d6dcf2",
+                        "on-primary-fixed-variant": "#003dab",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "primary-container": "#1a56db",
+                        "secondary-fixed": "#e0e2e6",
+                        "tertiary-container": "#5a6173",
+                        "surface-container-high": "#e2e8f8",
+                        "primary": "#003fb1",
+                        "secondary-fixed-dim": "#c4c7ca",
+                        "on-primary-container": "#d4dcff",
+                        "on-surface": "#151c27",
+                        "surface-container": "#e7eefe",
+                        "primary-fixed-dim": "#b5c4ff",
+                        "surface-variant": "#dce2f3",
+                        "outline-variant": "#c3c5d7",
+                        "outline": "#737686",
+                        "primary-fixed": "#dbe1ff",
+                        "inverse-primary": "#b5c4ff",
+                        "tertiary-fixed-dim": "#c0c6db",
+                        "on-tertiary-fixed-variant": "#404758",
+                        "tertiary": "#42495a",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#dce2f3",
+                        "inverse-surface": "#2a313d",
+                        "surface-dim": "#d3daea",
+                        "secondary-container": "#dee0e4",
+                        "on-secondary-fixed": "#191c1f",
+                        "tertiary-fixed": "#dce2f7",
+                        "secondary": "#5c5f62",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "margin-desktop": "40px",
+                        "container-max": "1280px",
+                        "base": "8px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    }catch(_e){}</script></head><body class="bg-surface font-body-md text-on-surface min-h-screen selection:bg-primary-container selection:text-on-primary-container">
+
+    <!-- TopNavBar -->
+    <nav class="sticky top-0 z-50 flex justify-between items-center w-full px-margin-desktop h-16 bg-white border-b border-outline-variant dark:border-outline">
+        <div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">CareerCraft</div>
+        <div class="hidden md:flex gap-gutter items-center"><a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary font-body-md text-body-md transition-colors duration-200" href="#">Home</a><a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary font-body-md text-body-md transition-colors duration-200" href="#">Templates</a><a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary font-body-md text-body-md transition-colors duration-200" href="#">Editor</a><a class="text-primary dark:text-primary-fixed font-bold font-body-md text-body-md transition-colors duration-200" href="#">Export</a></div>
+        <div class="flex gap-stack-md items-center">
+            <button class="px-4 py-2 font-label-md text-label-md text-primary hover:bg-surface-container-low transition-colors duration-200 rounded-lg">Log In</button>
+            <button class="px-5 py-2.5 font-label-md text-label-md bg-primary-container text-on-primary-container font-bold rounded-lg active:scale-95 transition-transform">Build Resume</button>
+        </div>
+    </nav>
+
+    <div class="flex h-[calc(100vh-64px)] overflow-hidden">
+        <!-- SideNavBar (Hidden on Mobile) -->
+        <aside class="hidden lg:flex flex-col gap-stack-md p-stack-md h-full w-64 bg-surface-container-low dark:bg-surface-container-lowest border-r border-outline-variant">
+            <div class="px-2 py-4">
+                <h2 class="font-headline-sm text-headline-sm font-black text-on-surface">Resume Builder</h2>
+                <div class="mt-2 flex items-center gap-2">
+                    <div class="flex-1 h-2 bg-outline-variant rounded-full overflow-hidden">
+                        <div class="h-full bg-primary w-[65%]"></div>
+                    </div>
+                    <span class="font-label-sm text-label-sm text-on-surface-variant">65%</span>
+                </div>
+            </div>
+
+            <nav class="flex flex-col gap-1">
+                <button class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-secondary-container hover:text-on-secondary-container transition-all rounded-lg text-left font-label-md text-label-md active:translate-x-1 transition-transform">
+                    <span class="material-symbols-outlined">person</span>
+                    Personal
+                </button>
+                <button class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-secondary-container hover:text-on-secondary-container transition-all rounded-lg text-left font-label-md text-label-md active:translate-x-1 transition-transform">
+                    <span class="material-symbols-outlined">work</span>
+                    Experience
+                </button>
+                <button class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-secondary-container hover:text-on-secondary-container transition-all rounded-lg text-left font-label-md text-label-md active:translate-x-1 transition-transform">
+                    <span class="material-symbols-outlined">school</span>
+                    Education
+                </button>
+                <button class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-secondary-container hover:text-on-secondary-container transition-all rounded-lg text-left font-label-md text-label-md active:translate-x-1 transition-transform">
+                    <span class="material-symbols-outlined">psychology</span>
+                    Skills
+                </button>
+                <button class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-secondary-container hover:text-on-secondary-container transition-all rounded-lg text-left font-label-md text-label-md active:translate-x-1 transition-transform">
+                    <span class="material-symbols-outlined">description</span>
+                    Summary
+                </button>
+            </nav>
+
+            <div class="mt-auto pt-stack-lg flex flex-col gap-2">
+                <button class="w-full py-3 bg-primary text-white font-bold rounded-lg hover:bg-primary-container transition-colors shadow-sm">Download PDF</button>
+                <button class="w-full py-3 bg-white border border-outline text-on-surface-variant font-bold rounded-lg hover:bg-surface-container transition-colors">Share Link</button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 overflow-y-auto no-scrollbar bg-[#F9FAFB] p-6 md:p-10 flex flex-col items-center">
+            
+            <!-- Success Message Toast -->
+            <div id="success-toast" class="w-full max-w-2xl mb-8 bg-white border border-outline-variant p-4 flex items-center gap-4 rounded-xl success-toast-animation">
+                <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                </div>
+                <div class="flex-1">
+                    <h3 class="font-headline-sm text-headline-sm text-on-surface">Ready to launch!</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Your resume is complete and ready to be downloaded or shared with recruiters.</p>
+                </div>
+                <button onclick="document.getElementById('success-toast').remove()" class="p-2 hover:bg-surface-container-high rounded-full transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+
+            <!-- Resume Preview Container -->
+            <div class="w-full max-w-4xl flex flex-col lg:flex-row gap-gutter">
+                
+                <!-- The Resume Visual -->
+                <div class="flex-1 bg-white p-8 md:p-12 resume-shadow border border-[#E5E7EB] min-h-[1100px] rounded-lg">
+                    <!-- Resume Header -->
+                    <header class="border-b-2 border-primary pb-8 mb-8">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h1 class="font-display text-display text-on-surface uppercase tracking-tight">Alex Rivera</h1>
+                                <p class="font-headline-sm text-headline-sm text-primary mt-1">Senior Product Designer</p>
+                            </div>
+                            <div class="text-right font-body-sm text-body-sm text-on-surface-variant space-y-1">
+                                <p class="">alex.rivera@email.com</p>
+                                <p class="">+1 (555) 012-3456</p>
+                                <p class="">New York, NY</p>
+                                <p class="">linkedin.com/in/alexrivera</p>
+                            </div>
+                        </div>
+                    </header>
+
+                    <!-- Profile Section -->
+                    <section class="mb-stack-lg">
+                        <h2 class="font-label-md text-label-md text-primary uppercase tracking-widest mb-4">Professional Summary</h2>
+                        <p class="font-body-md text-body-md text-on-surface leading-relaxed">
+                            Strategic Product Designer with over 8 years of experience building scalable design systems and intuitive user interfaces for Fortune 500 tech companies. Proven track record of increasing user engagement by 40% through data-driven UX iterations and cross-functional collaboration.
+                        </p>
+                    </section>
+
+                    <!-- Experience Section -->
+                    <section class="mb-stack-lg">
+                        <h2 class="font-label-md text-label-md text-primary uppercase tracking-widest mb-4">Professional Experience</h2>
+                        
+                        <div class="space-y-stack-lg">
+                            <div>
+                                <div class="flex justify-between items-center mb-1">
+                                    <h3 class="font-headline-sm text-headline-sm text-on-surface">Senior Product Designer | TechNova Systems</h3>
+                                    <span class="font-label-md text-label-md text-on-surface-variant">2020 — Present</span>
+                                </div>
+                                <ul class="list-disc list-outside ml-4 space-y-2 font-body-sm text-body-sm text-on-surface-variant">
+                                    <li class="">Led the design of a new enterprise dashboard, resulting in a 25% reduction in task completion time for over 50,000 active daily users.</li>
+                                    <li class="">Mentored a team of 4 junior designers and established a unified design system that accelerated development velocity by 30%.</li>
+                                    <li class="">Collaborated with engineering and product leads to define roadmap priorities based on user research and accessibility standards.</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-center mb-1">
+                                    <h3 class="font-headline-sm text-headline-sm text-on-surface">UX Designer | Creative Pulse Agency</h3>
+                                    <span class="font-label-md text-label-md text-on-surface-variant">2017 — 2020</span>
+                                </div>
+                                <ul class="list-disc list-outside ml-4 space-y-2 font-body-sm text-body-sm text-on-surface-variant">
+                                    <li class="">Executed end-to-end design for 12+ high-profile client projects in the fintech and healthcare sectors.</li>
+                                    <li class="">Facilitated stakeholder workshops and conducted over 100 usability testing sessions to validate core product features.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Education Section -->
+                    <section class="mb-stack-lg">
+                        <h2 class="font-label-md text-label-md text-primary uppercase tracking-widest mb-4">Education</h2>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h3 class="font-headline-sm text-headline-sm text-on-surface">BFA in Communication Design</h3>
+                                <p class="font-body-md text-body-md text-on-surface-variant">Rhode Island School of Design</p>
+                            </div>
+                            <span class="font-label-md text-label-md text-on-surface-variant">Graduated 2016</span>
+                        </div>
+                    </section>
+
+                    <!-- Skills Section -->
+                    <section>
+                        <h2 class="font-label-md text-label-md text-primary uppercase tracking-widest mb-4">Core Skills</h2>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-surface-container-high rounded font-label-sm text-label-sm text-on-surface">Product Strategy</span>
+                            <span class="px-3 py-1 bg-surface-container-high rounded font-label-sm text-label-sm text-on-surface">Design Systems</span>
+                            <span class="px-3 py-1 bg-surface-container-high rounded font-label-sm text-label-sm text-on-surface">User Research</span>
+                            <span class="px-3 py-1 bg-surface-container-high rounded font-label-sm text-label-sm text-on-surface">Figma</span>
+                            <span class="px-3 py-1 bg-surface-container-high rounded font-label-sm text-label-sm text-on-surface">React &amp; CSS</span>
+                            <span class="px-3 py-1 bg-surface-container-high rounded font-label-sm text-label-sm text-on-surface">Accessibility (WCAG)</span>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Right Sidebar Options -->
+                <div class="w-full lg:w-72 space-y-stack-md">
+                    <div class="bg-white p-6 border border-outline-variant rounded-xl">
+                        <h4 class="font-label-md text-label-md text-on-surface mb-4">Export Options</h4>
+                        <div class="space-y-3">
+                            <button class="w-full flex items-center justify-center gap-2 py-3 bg-primary text-white font-bold rounded-lg hover:bg-primary-container transition-all active:scale-[0.98]">
+                                <span class="material-symbols-outlined text-[20px]">download</span>
+                                Download PDF
+                            </button>
+                            <button class="w-full flex items-center justify-center gap-2 py-3 bg-white border border-outline text-on-surface font-bold rounded-lg hover:bg-surface-container-low transition-all">
+                                <span class="material-symbols-outlined text-[20px]">link</span>
+                                Copy Share Link
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 border border-outline-variant rounded-xl">
+                        <h4 class="font-label-md text-label-md text-on-surface mb-4">Quick Tweaks</h4>
+                        <div class="space-y-4">
+                            <div>
+                                <p class="font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-wide">Template</p>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div class="aspect-[3/4] bg-surface-container border-2 border-primary rounded cursor-pointer relative">
+                                        <div class="absolute inset-0 flex items-center justify-center">
+                                            <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                        </div>
+                                    </div>
+                                    <div class="aspect-[3/4] bg-surface-container-high border border-outline-variant rounded cursor-pointer hover:border-outline"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-wide">Brand Color</p>
+                                <div class="flex gap-2">
+                                    <div class="w-8 h-8 rounded-full bg-primary cursor-pointer ring-2 ring-offset-2 ring-primary"></div>
+                                    <div class="w-8 h-8 rounded-full bg-emerald-600 cursor-pointer"></div>
+                                    <div class="w-8 h-8 rounded-full bg-slate-800 cursor-pointer"></div>
+                                    <div class="w-8 h-8 rounded-full bg-rose-600 cursor-pointer"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-primary-container/10 p-6 rounded-xl border border-primary/20">
+                        <h4 class="font-label-md text-label-md text-primary mb-2">Pro Tip</h4>
+                        <p class="font-body-sm text-body-sm text-primary/80">Recruiters spend an average of 6 seconds on a resume. Keep your summary punchy and your skills relevant!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="w-full py-stack-lg border-t border-outline-variant mt-stack-lg flex flex-col md:flex-row justify-between items-center gap-stack-md">
+                <div class="font-label-md text-label-md font-bold text-on-surface">CareerCraft</div>
+                <div class="flex gap-6">
+                    <a href="#" class="text-on-surface-variant hover:text-primary font-body-sm text-body-sm hover:underline transition-all">Privacy Policy</a>
+                    <a href="#" class="text-on-surface-variant hover:text-primary font-body-sm text-body-sm hover:underline transition-all">Terms of Service</a>
+                    <a href="#" class="text-on-surface-variant hover:text-primary font-body-sm text-body-sm hover:underline transition-all">Help Center</a>
+                </div>
+                <div class="text-on-surface-variant font-body-sm text-body-sm">© 2024 CareerCraft. All rights reserved.</div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Mobile Navigation Shell (Responsive Pivot) -->
+    <div class="lg:hidden fixed bottom-0 left-0 right-0 h-16 bg-white flex justify-around items-center border-t border-outline-variant z-50">
+        <button class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="text-[10px] font-label-sm">Edit</span>
+        </button>
+        <button class="flex flex-col items-center gap-1 text-primary">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">visibility</span>
+            <span class="text-[10px] font-label-sm">Preview</span>
+        </button>
+        <button class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined">download</span>
+            <span class="text-[10px] font-label-sm">Download</span>
+        </button>
+        <button class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined">share</span>
+            </button></div></body></html>

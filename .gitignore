@@ -1,0 +1,4 @@
+.tempmediaStorage/
+*.log
+.system_generated/
+.DS_Store

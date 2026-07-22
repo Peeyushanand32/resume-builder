@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerCraft - ATS-Optimized Professional Resume Builder</title>
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <!-- Google Identity Services SDK -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <!-- Tailwind CDN with Custom Design Tokens -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    try {
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#003fb1",
+              "primary-container": "#1a56db",
+              "on-primary-container": "#d4dcff",
+              "surface": "#f9f9ff",
+              "surface-container-low": "#f0f3ff",
+              "surface-container": "#e7eefe",
+              "surface-container-high": "#e2e8f8",
+              "surface-container-lowest": "#ffffff",
+              "on-surface": "#151c27",
+              "on-surface-variant": "#434654",
+              "outline-variant": "#c3c5d7",
+              "outline": "#737686",
+              "secondary": "#5c5f62",
+              "secondary-container": "#dee0e4",
+              "tertiary": "#42495a"
+            },
+            borderRadius: {
+              "DEFAULT": "0.125rem",
+              "lg": "0.25rem",
+              "xl": "0.5rem",
+              "2xl": "0.75rem",
+              "full": "9999px"
+            },
+            spacing: {
+              "margin-mobile": "16px",
+              "stack-sm": "8px",
+              "stack-md": "16px",
+              "stack-lg": "32px",
+              "gutter": "24px",
+              "margin-desktop": "40px",
+              "container-max": "1280px"
+            }
+          }
+        }
+      }
+    } catch(_e) {}
+  </script>
+
+  <!-- Custom Stylesheet & Print CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-surface text-on-surface font-sans selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+
+  <!-- Top Sticky Navigation Chrome -->
+  <header class="sticky top-0 z-50 flex justify-between items-center w-full px-6 md:px-margin-desktop h-16 bg-white/90 backdrop-blur-md border-b border-outline-variant ui-chrome">
+    <div class="flex items-center gap-8">
+      <a href="#" data-nav-target="landing" class="font-extrabold text-2xl tracking-tight text-primary flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-3xl">description</span>
+        CareerCraft
+      </a>
+      <nav class="hidden md:flex gap-6">
+        <a class="nav-link text-primary font-bold border-b-2 border-primary pb-1 transition-colors text-sm" href="#" data-nav-target="landing" data-view="landing">Home</a>
+        <a class="nav-link text-secondary hover:text-primary transition-colors text-sm" href="#" data-nav-target="templates" data-view="templates">Templates</a>
+        <a class="nav-link text-secondary hover:text-primary transition-colors text-sm" href="#" data-nav-target="editor" data-view="editor">Editor</a>
+        <a class="nav-link text-secondary hover:text-primary transition-colors text-sm" href="#" data-nav-target="export" data-view="export">Export</a>
+      </nav>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <button id="btn-load-sample" title="Pre-fill realistic demo data for quick testing" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg transition-all">
+        <span class="material-symbols-outlined text-[16px]">auto_fix_high</span> Load Demo
+      </button>
+
+      <!-- Google Login Button (Logged Out) -->
+      <button id="btn-open-google-login" class="px-3.5 py-1.5 bg-white border border-gray-300 hover:border-gray-400 hover:bg-gray-50 text-gray-700 font-bold text-xs rounded-lg transition-all flex items-center gap-2 shadow-xs">
+        <svg class="w-4 h-4" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+        </svg>
+        Sign In
+      </button>
+
+      <!-- User Profile Badge (Logged In) -->
+      <div id="user-profile-badge" class="hidden relative items-center gap-2 pl-2 border-l border-gray-200">
+        <img id="user-avatar-img" class="w-8 h-8 rounded-full border border-primary/20 object-cover" src="" alt="User avatar">
+        <div class="hidden md:block text-left leading-none">
+          <span id="user-display-name" class="block font-bold text-xs text-gray-900"></span>
+          <span id="user-display-email" class="block text-[10px] text-gray-500 truncate max-w-[120px]"></span>
+        </div>
+        <button id="btn-user-logout" title="Sign out" class="p-1 hover:bg-gray-100 rounded-full text-gray-500 hover:text-red-500 transition-colors">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
+        </button>
+      </div>
+
+      <button data-nav-target="editor" class="px-5 py-2 bg-primary-container text-on-primary-container font-bold text-sm rounded-lg hover:brightness-110 active:scale-95 transition-all shadow-sm flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-[18px]">edit_document</span> Build Resume
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: LANDING PAGE ==================== -->
+  <div id="view-landing" class="flex-grow">
+    <!-- Hero Section -->
+    <section class="relative pt-16 pb-24 px-6 md:px-margin-desktop overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
+      <div class="absolute top-1/2 -left-24 w-64 h-64 bg-tertiary/5 rounded-full blur-2xl"></div>
+
+      <div class="max-w-container-max mx-auto flex flex-col lg:flex-row items-center gap-12">
+        <div class="w-full lg:w-1/2 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">
+            <span class="material-symbols-outlined text-[18px]">verified</span> Trusted by 100,000+ Job Seekers
+          </div>
+          <h1 class="text-4xl lg:text-5xl font-black leading-tight text-on-surface">
+            Land Your Dream Job with a <span class="text-primary">Winning Resume.</span>
+          </h1>
+          <p class="text-lg text-on-surface-variant max-w-xl leading-relaxed">
+            Build professional, ATS-optimized resumes in minutes. Expert-crafted templates designed to help you stand out and get hired 3x faster.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <button data-nav-target="editor" class="bg-primary-container text-on-primary-container px-8 py-4 rounded-xl font-bold text-base flex items-center justify-center gap-2 hover:shadow-lg active:scale-95 transition-all">
+              Build My Resume Now <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+            <button data-nav-target="templates" class="bg-white border border-outline-variant text-on-surface px-8 py-4 rounded-xl font-bold text-base flex items-center justify-center gap-2 hover:bg-surface-container-low transition-all">
+              Explore Templates
+            </button>
+          </div>
+
+          <div class="flex items-center gap-4 pt-4">
+            <div class="flex -space-x-3">
+              <div class="w-10 h-10 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center border-2 border-white text-xs">AR</div>
+              <div class="w-10 h-10 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center border-2 border-white text-xs">SK</div>
+              <div class="w-10 h-10 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center border-2 border-white text-xs">MP</div>
+            </div>
+            <p class="text-sm text-on-surface-variant font-medium">
+              <span class="text-on-surface font-bold">4.9/5</span> rating from 2,500+ reviews
+            </p>
+          </div>
+        </div>
+
+        <div class="w-full lg:w-1/2 relative">
+          <div class="relative z-10 resume-preview-shadow rounded-2xl overflow-hidden bg-white border border-outline-variant p-6 max-w-md mx-auto">
+            <div class="border-b border-primary pb-4 mb-4">
+              <h3 class="font-bold text-xl text-primary">Alex Rivera</h3>
+              <p class="text-xs font-semibold text-gray-500">Senior Product Designer</p>
+            </div>
+            <div class="space-y-3">
+              <div class="h-2.5 bg-gray-200 rounded w-3/4"></div>
+              <div class="h-2 bg-gray-100 rounded w-full"></div>
+              <div class="h-2 bg-gray-100 rounded w-5/6"></div>
+              <div class="pt-3 border-t border-gray-100">
+                <div class="h-3 bg-primary/20 rounded w-1/3 mb-2"></div>
+                <div class="h-2 bg-gray-200 rounded w-full"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="absolute -bottom-6 -left-2 z-20 glass-card p-4 rounded-xl flex items-center gap-3 shadow-xl">
+            <div class="w-10 h-10 bg-primary/10 text-primary rounded-full flex items-center justify-center">
+              <span class="material-symbols-outlined">check_circle</span>
+            </div>
+            <div>
+              <p class="text-xs font-bold">ATS Optimized</p>
+              <p class="text-[11px] text-on-surface-variant">98% Recruiter Pass Rate</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 px-6 md:px-margin-desktop bg-surface-container-low">
+      <div class="max-w-container-max mx-auto">
+        <div class="text-center mb-16 space-y-3">
+          <h2 class="text-3xl font-extrabold text-on-surface">Everything you need to <span class="text-primary">succeed.</span></h2>
+          <p class="text-base text-on-surface-variant max-w-2xl mx-auto">
+            We've built an intuitive resume builder combining modern design aesthetics with ATS compatibility.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="bg-white p-8 rounded-2xl border border-outline-variant space-y-4 hover:shadow-md transition-shadow">
+            <div class="w-12 h-12 bg-primary/10 text-primary rounded-xl flex items-center justify-center">
+              <span class="material-symbols-outlined text-2xl">bolt</span>
+            </div>
+            <h3 class="text-xl font-bold">Real-time Live Preview</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+              Watch your resume come to life in real-time as you type. Zero lag, instant styling updates.
+            </p>
+          </div>
+
+          <div class="bg-white p-8 rounded-2xl border border-outline-variant space-y-4 hover:shadow-md transition-shadow">
+            <div class="w-12 h-12 bg-tertiary/10 text-tertiary rounded-xl flex items-center justify-center">
+              <span class="material-symbols-outlined text-2xl">filter_alt</span>
+            </div>
+            <h3 class="text-xl font-bold">ATS-Friendly Layouts</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+              Tested against Applicant Tracking Systems to guarantee your document reaches hiring managers.
+            </p>
+          </div>
+
+          <div class="bg-white p-8 rounded-2xl border border-outline-variant space-y-4 hover:shadow-md transition-shadow">
+            <div class="w-12 h-12 bg-emerald-500/10 text-emerald-600 rounded-xl flex items-center justify-center">
+              <span class="material-symbols-outlined text-2xl">picture_as_pdf</span>
+            </div>
+            <h3 class="text-xl font-bold">Pixel-Perfect PDF Export</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+              Download clean A4 PDFs formatted for standard printing without text blur or layout breaking.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== VIEW 2: TEMPLATE SELECTION ==================== -->
+  <div id="view-templates" class="hidden flex-grow container mx-auto px-6 md:px-margin-desktop py-10 max-w-container-max">
+    <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <h1 class="text-3xl font-black text-on-surface mb-2">Choose your template</h1>
+        <p class="text-base text-on-surface-variant max-w-2xl">
+          Select a layout that reflects your professional brand. You can switch templates anytime without losing data.
+        </p>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-semibold text-gray-500">Selected Template:</span>
+        <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-bold uppercase tracking-wider">Professional</span>
+      </div>
+    </div>
+
+    <!-- Search & Collection Filters -->
+    <div class="mb-6 p-4 bg-surface-container-low border border-outline-variant rounded-2xl flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="relative w-full md:w-96">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-[18px]">search</span>
+        <input id="template-search-input" type="text" placeholder="Search 50 PDF templates by title, role or number..." class="w-full pl-9 pr-4 py-2 bg-white border border-gray-300 rounded-xl text-xs font-medium focus:outline-none focus:border-primary shadow-xs" />
+      </div>
+      <div class="flex flex-wrap gap-2 w-full md:w-auto">
+        <button class="template-filter-btn active px-3 py-1.5 bg-primary text-white rounded-lg text-xs font-bold transition-all" data-category="all">All (50)</button>
+        <button class="template-filter-btn px-3 py-1.5 bg-white text-gray-700 hover:bg-gray-100 border border-gray-300 rounded-lg text-xs font-bold transition-all" data-category="pdf">PDF Collection</button>
+        <button class="template-filter-btn px-3 py-1.5 bg-white text-gray-700 hover:bg-gray-100 border border-gray-300 rounded-lg text-xs font-bold transition-all" data-category="modern">Modern</button>
+        <button class="template-filter-btn px-3 py-1.5 bg-white text-gray-700 hover:bg-gray-100 border border-gray-300 rounded-lg text-xs font-bold transition-all" data-category="creative">Creative</button>
+        <button class="template-filter-btn px-3 py-1.5 bg-white text-gray-700 hover:bg-gray-100 border border-gray-300 rounded-lg text-xs font-bold transition-all" data-category="tech">Tech</button>
+      </div>
+    </div>
+
+    <!-- Template Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <!-- Template 1: Professional -->
+      <div class="group bg-white rounded-2xl border border-outline-variant p-4 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer" data-template-id="professional">
+        <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-gray-50 mb-4 border border-gray-200 flex flex-col p-4 shadow-xs">
+          <div class="border-b-2 border-blue-700 pb-2 mb-2">
+            <div class="h-3 w-1/2 bg-blue-700 rounded mb-1"></div>
+            <div class="h-2 w-1/3 bg-gray-400 rounded"></div>
+          </div>
+          <div class="space-y-2 flex-1">
+            <div class="h-2 w-full bg-gray-200 rounded"></div>
+            <div class="h-2 w-5/6 bg-gray-200 rounded"></div>
+            <div class="h-2 w-4/6 bg-gray-200 rounded"></div>
+          </div>
+          <div class="absolute top-3 right-3 bg-blue-600 text-white text-[10px] uppercase font-bold px-2 py-0.5 rounded">Popular</div>
+        </div>
+        <div class="flex justify-between items-center px-1">
+          <div>
+            <h3 class="font-bold text-lg">Professional</h3>
+            <p class="text-xs text-gray-500">Corporate & Executive</p>
+          </div>
+          <button class="px-4 py-1.5 bg-primary-container text-on-primary-container rounded-lg text-xs font-bold group-hover:scale-105 transition-transform">
+            Select
+          </button>
+        </div>
+      </div>
+
+      <!-- Template 2: Modern -->
+      <div class="group bg-white rounded-2xl border border-outline-variant p-4 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer" data-template-id="modern">
+        <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-white mb-4 border border-gray-200 flex flex-col p-0 shadow-xs">
+          <div class="h-10 bg-blue-700 p-2 text-white text-[10px] font-bold">ALEX RIVERA</div>
+          <div class="flex flex-1">
+            <div class="w-1/3 bg-gray-100 p-2 space-y-1">
+              <div class="h-1.5 w-full bg-gray-300 rounded"></div>
+              <div class="h-1.5 w-2/3 bg-gray-300 rounded"></div>
+            </div>
+            <div class="w-2/3 p-2 space-y-2">
+              <div class="h-1.5 w-full bg-gray-200 rounded"></div>
+              <div class="h-1.5 w-5/6 bg-gray-200 rounded"></div>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-between items-center px-1">
+          <div>
+            <h3 class="font-bold text-lg">Modern</h3>
+            <p class="text-xs text-gray-500">2-Column Layout</p>
+          </div>
+          <button class="px-4 py-1.5 bg-primary-container text-on-primary-container rounded-lg text-xs font-bold group-hover:scale-105 transition-transform">
+            Select
+          </button>
+        </div>
+      </div>
+
+      <!-- Template 3: Minimalist -->
+      <div class="group bg-white rounded-2xl border border-outline-variant p-4 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer" data-template-id="minimalist">
+        <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-white mb-4 border border-gray-200 p-4 flex flex-col text-center shadow-xs">
+          <div class="h-3 w-1/2 bg-gray-800 rounded mx-auto mb-1"></div>
+          <div class="h-1.5 w-1/3 bg-gray-400 rounded mx-auto mb-4"></div>
+          <div class="space-y-2 text-left">
+            <div class="h-1.5 w-full bg-gray-200 rounded"></div>
+            <div class="h-1.5 w-5/6 bg-gray-200 rounded"></div>
+          </div>
+        </div>
+        <div class="flex justify-between items-center px-1">
+          <div>
+            <h3 class="font-bold text-lg">Minimalist</h3>
+            <p class="text-xs text-gray-500">Clean Monochrome</p>
+          </div>
+          <button class="px-4 py-1.5 bg-primary-container text-on-primary-container rounded-lg text-xs font-bold group-hover:scale-105 transition-transform">
+            Select
+          </button>
+        </div>
+      </div>
+
+      <!-- Template 4: Creative -->
+      <div class="group bg-white rounded-2xl border border-outline-variant p-4 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer" data-template-id="creative">
+        <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-white mb-4 border border-gray-200 p-3 flex flex-col shadow-xs">
+          <div class="h-12 bg-gradient-to-r from-blue-700 to-indigo-900 rounded-lg p-2 text-white text-[10px] font-bold mb-2">
+            CREATIVE
+          </div>
+          <div class="space-y-2">
+            <div class="h-1.5 w-full bg-indigo-100 rounded"></div>
+            <div class="h-1.5 w-4/5 bg-indigo-100 rounded"></div>
+          </div>
+        </div>
+        <div class="flex justify-between items-center px-1">
+          <div>
+            <h3 class="font-bold text-lg">Creative</h3>
+            <p class="text-xs text-gray-500">Designers & Innovators</p>
+          </div>
+          <button class="px-4 py-1.5 bg-primary-container text-on-primary-container rounded-lg text-xs font-bold group-hover:scale-105 transition-transform">
+            Select
+          </button>
+        </div>
+      </div>
+
+      <!-- Template 5: Executive -->
+      <div class="group bg-white rounded-2xl border border-outline-variant p-4 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer" data-template-id="executive">
+        <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-white mb-4 border border-gray-200 p-4 flex flex-col shadow-xs">
+          <div class="border-b-4 border-blue-900 pb-2 mb-3">
+            <div class="h-3.5 w-2/3 bg-gray-900 rounded mb-1"></div>
+            <div class="h-2 w-1/3 bg-blue-800 rounded"></div>
+          </div>
+          <div class="space-y-2">
+            <div class="h-2 w-full bg-gray-200 rounded"></div>
+            <div class="h-2 w-5/6 bg-gray-200 rounded"></div>
+          </div>
+        </div>
+        <div class="flex justify-between items-center px-1">
+          <div>
+            <h3 class="font-bold text-lg">Executive</h3>
+            <p class="text-xs text-gray-500">Leadership & Management</p>
+          </div>
+          <button class="px-4 py-1.5 bg-primary-container text-on-primary-container rounded-lg text-xs font-bold group-hover:scale-105 transition-transform">
+            Select
+          </button>
+        </div>
+      </div>
+
+      <!-- Template 6: Academic -->
+      <div class="group bg-white rounded-2xl border border-outline-variant p-4 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer" data-template-id="academic">
+        <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-amber-50/40 mb-4 border border-gray-200 p-4 flex flex-col text-center shadow-xs">
+          <div class="h-3 w-1/2 bg-gray-900 rounded mx-auto mb-1"></div>
+          <div class="h-1.5 w-1/3 bg-gray-500 rounded mx-auto mb-3"></div>
+          <div class="border-t border-gray-300 pt-2 space-y-2 text-left">
+            <div class="h-1.5 w-full bg-gray-300 rounded"></div>
+            <div class="h-1.5 w-5/6 bg-gray-300 rounded"></div>
+          </div>
+        </div>
+        <div class="flex justify-between items-center px-1">
+          <div>
+            <h3 class="font-bold text-lg">Academic</h3>
+            <p class="text-xs text-gray-500">Researchers & CV</p>
+          </div>
+          <button class="px-4 py-1.5 bg-primary-container text-on-primary-container rounded-lg text-xs font-bold group-hover:scale-105 transition-transform">
+            Select
+          </button>
+        </div>
+      </div>
+
+      <!-- Template 7: Tech & Developer -->
+      <div class="group bg-white rounded-2xl border border-outline-variant p-4 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer" data-template-id="tech">
+        <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-white mb-4 border border-gray-200 p-3 flex flex-col shadow-xs">
+          <div class="h-12 bg-slate-900 rounded-lg p-2 text-emerald-400 font-mono text-[9px] mb-2 flex flex-col justify-center">
+            &gt; dev_resume.sh
+          </div>
+          <div class="space-y-1.5">
+            <div class="h-1.5 w-full bg-slate-800 rounded"></div>
+            <div class="h-1.5 w-4/5 bg-slate-200 rounded"></div>
+            <div class="h-1.5 w-3/5 bg-slate-200 rounded"></div>
+          </div>
+          <div class="absolute top-3 right-3 bg-emerald-600 text-white text-[10px] uppercase font-bold px-2 py-0.5 rounded">Developer</div>
+        </div>
+        <div class="flex justify-between items-center px-1">
+          <div>
+            <h3 class="font-bold text-lg">Tech & Developer</h3>
+            <p class="text-xs text-gray-500">Software & Engineers</p>
+          </div>
+          <button class="px-4 py-1.5 bg-primary-container text-on-primary-container rounded-lg text-xs font-bold group-hover:scale-105 transition-transform">
+            Select
+          </button>
+        </div>
+      </div>
+
+      <!-- Template 8: Elegant Luxury -->
+      <div class="group bg-white rounded-2xl border border-outline-variant p-4 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer" data-template-id="elegant">
+        <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-stone-50 mb-4 border border-stone-200 p-4 flex flex-col text-center shadow-xs">
+          <div class="h-3 w-3/4 bg-stone-900 rounded mx-auto mb-1"></div>
+          <div class="h-1.5 w-1/4 bg-stone-400 rounded mx-auto mb-3"></div>
+          <div class="border-t border-b border-stone-300 py-2 space-y-1">
+            <div class="h-1.5 w-full bg-stone-300 rounded"></div>
+            <div class="h-1.5 w-5/6 bg-stone-300 rounded mx-auto"></div>
+          </div>
+        </div>
+        <div class="flex justify-between items-center px-1">
+          <div>
+            <h3 class="font-bold text-lg">Elegant Luxury</h3>
+            <p class="text-xs text-gray-500">Editorial & Premium</p>
+          </div>
+          <button class="px-4 py-1.5 bg-primary-container text-on-primary-container rounded-lg text-xs font-bold group-hover:scale-105 transition-transform">
+            Select
+          </button>
+        </div>
+      </div>
+
+      <!-- Template 9: Compact -->
+      <div class="group bg-white rounded-2xl border border-outline-variant p-4 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer" data-template-id="compact">
+        <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-white mb-4 border border-gray-200 p-3 flex flex-col shadow-xs">
+          <div class="border-b pb-1 mb-2 flex justify-between">
+            <div class="h-2.5 w-1/2 bg-gray-900 rounded"></div>
+            <div class="h-2.5 w-1/4 bg-blue-600 rounded"></div>
+          </div>
+          <div class="grid grid-cols-2 gap-1 mb-2">
+            <div class="h-1 bg-gray-200 rounded"></div>
+            <div class="h-1 bg-gray-200 rounded"></div>
+          </div>
+          <div class="space-y-1">
+            <div class="h-1.5 w-full bg-gray-200 rounded"></div>
+            <div class="h-1.5 w-full bg-gray-200 rounded"></div>
+            <div class="h-1.5 w-4/5 bg-gray-200 rounded"></div>
+          </div>
+        </div>
+        <div class="flex justify-between items-center px-1">
+          <div>
+            <h3 class="font-bold text-lg">Compact High-Density</h3>
+            <p class="text-xs text-gray-500">Max Content 1-Page</p>
+          </div>
+          <button class="px-4 py-1.5 bg-primary-container text-on-primary-container rounded-lg text-xs font-bold group-hover:scale-105 transition-transform">
+            Select
+          </button>
+        </div>
+      </div>
+
+      <!-- Template 10: Infographic -->
+      <div class="group bg-white rounded-2xl border border-outline-variant p-4 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer" data-template-id="infographic">
+        <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-white mb-4 border border-gray-200 p-3 flex flex-col shadow-xs">
+          <div class="h-10 bg-blue-600 text-white rounded-lg p-2 text-[10px] font-bold mb-2">
+            INFOGRAPHIC
+          </div>
+          <div class="p-2 bg-blue-50 border-l-2 border-blue-600 rounded mb-2">
+            <div class="h-1.5 w-3/4 bg-blue-200 rounded"></div>
+          </div>
+          <div class="flex gap-1 mb-2">
+            <div class="h-3 w-10 bg-gray-200 rounded-full"></div>
+            <div class="h-3 w-10 bg-gray-200 rounded-full"></div>
+          </div>
+        </div>
+        <div class="flex justify-between items-center px-1">
+          <div>
+            <h3 class="font-bold text-lg">Infographic Visual</h3>
+            <p class="text-xs text-gray-500">Modern Accent Bars</p>
+          </div>
+          <button class="px-4 py-1.5 bg-primary-container text-on-primary-container rounded-lg text-xs font-bold group-hover:scale-105 transition-transform">
+            Select
+          </button>
+        </div>
+      </div>
+
+      <!-- Template 11: Bold Header Banner -->
+      <div class="group bg-white rounded-2xl border border-outline-variant p-4 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer" data-template-id="bold_header">
+        <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-white mb-4 border border-gray-200 p-3 flex flex-col shadow-xs">
+          <div class="h-12 bg-gradient-to-r from-teal-700 to-slate-900 rounded-lg p-2 text-white text-[10px] font-bold mb-2">
+            BOLD BANNER
+          </div>
+          <div class="space-y-1.5">
+            <div class="h-1.5 w-full bg-teal-100 rounded"></div>
+            <div class="h-1.5 w-4/5 bg-gray-200 rounded"></div>
+          </div>
+        </div>
+        <div class="flex justify-between items-center px-1">
+          <div>
+            <h3 class="font-bold text-lg">Bold Header Banner</h3>
+            <p class="text-xs text-gray-500">Teal & Slate Accent</p>
+          </div>
+          <button class="px-4 py-1.5 bg-primary-container text-on-primary-container rounded-lg text-xs font-bold group-hover:scale-105 transition-transform">
+            Select
+          </button>
+        </div>
+      </div>
+
+      <!-- Template 12: Modern Split -->
+      <div class="group bg-white rounded-2xl border border-outline-variant p-4 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer" data-template-id="modern_split">
+        <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-white mb-4 border border-gray-200 flex p-0 shadow-xs">
+          <div class="w-1/3 bg-blue-700 p-2 text-white space-y-1">
+            <div class="w-4 h-4 rounded-full bg-white/30 mb-2"></div>
+            <div class="h-1 w-full bg-white/40 rounded"></div>
+          </div>
+          <div class="w-2/3 p-2 space-y-1">
+            <div class="h-1.5 w-full bg-gray-200 rounded"></div>
+            <div class="h-1.5 w-3/4 bg-gray-200 rounded"></div>
+          </div>
+        </div>
+        <div class="flex justify-between items-center px-1">
+          <div>
+            <h3 class="font-bold text-lg">Modern Split Panel</h3>
+            <p class="text-xs text-gray-500">Colored Avatar Sidebar</p>
+          </div>
+          <button class="px-4 py-1.5 bg-primary-container text-on-primary-container rounded-lg text-xs font-bold group-hover:scale-105 transition-transform">
+            Select
+          </button>
+        </div>
+      </div>
+
+      <!-- Template 13: Startup Tech Lead -->
+      <div class="group bg-white rounded-2xl border border-outline-variant p-4 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer" data-template-id="startup">
+        <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-white mb-4 border border-gray-200 p-3 flex flex-col shadow-xs">
+          <div class="h-10 bg-slate-900 rounded-lg p-2 text-emerald-400 font-bold text-[9px] mb-2">
+            STARTUP LEAD
+          </div>
+          <div class="p-2 bg-emerald-50 rounded mb-2 border border-emerald-200">
+            <div class="h-1 w-full bg-emerald-300 rounded"></div>
+          </div>
+        </div>
+        <div class="flex justify-between items-center px-1">
+          <div>
+            <h3 class="font-bold text-lg">Startup & Tech Lead</h3>
+            <p class="text-xs text-gray-500">Founders & PMs</p>
+          </div>
+          <button class="px-4 py-1.5 bg-primary-container text-on-primary-container rounded-lg text-xs font-bold group-hover:scale-105 transition-transform">
+            Select
+          </button>
+        </div>
+      </div>
+
+      <!-- Template 14: Corporate Slate & Gold -->
+      <div class="group bg-white rounded-2xl border border-outline-variant p-4 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer" data-template-id="corporate_slate">
+        <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-white mb-4 border border-gray-200 p-3 flex flex-col shadow-xs">
+          <div class="border-b-2 border-amber-600 pb-2 mb-2">
+            <div class="h-3 w-2/3 bg-slate-900 rounded mb-1"></div>
+            <div class="h-1.5 w-1/3 bg-amber-600 rounded"></div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="h-1.5 w-full bg-gray-200 rounded"></div>
+            <div class="h-1.5 w-5/6 bg-gray-200 rounded"></div>
+          </div>
+        </div>
+        <div class="flex justify-between items-center px-1">
+          <div>
+            <h3 class="font-bold text-lg">Corporate Slate & Gold</h3>
+            <p class="text-xs text-gray-500">Formal Leadership</p>
+          </div>
+          <button class="px-4 py-1.5 bg-primary-container text-on-primary-container rounded-lg text-xs font-bold group-hover:scale-105 transition-transform">
+            Select
+          </button>
+        </div>
+      </div>
+
+      <!-- Template 15: Minimal Numbered Grid -->
+      <div class="group bg-white rounded-2xl border border-outline-variant p-4 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer" data-template-id="minimal_grid">
+        <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-white mb-4 border border-gray-200 p-3 flex flex-col shadow-xs">
+          <div class="border-b pb-1 mb-2 flex justify-between">
+            <div class="h-3 w-1/2 bg-gray-900 rounded"></div>
+            <div class="h-2 w-1/4 bg-gray-400 rounded"></div>
+          </div>
+          <div class="grid grid-cols-4 gap-1">
+            <div class="h-2 bg-gray-300 rounded"></div>
+            <div class="col-span-3 h-2 bg-gray-200 rounded"></div>
+          </div>
+        </div>
+        <div class="flex justify-between items-center px-1">
+          <div>
+            <h3 class="font-bold text-lg">Minimal Numbered Grid</h3>
+            <p class="text-xs text-gray-500">Structured Asymmetric</p>
+          </div>
+          <button class="px-4 py-1.5 bg-primary-container text-on-primary-container rounded-lg text-xs font-bold group-hover:scale-105 transition-transform">
+            Select
+          </button>
+        </div>
+      </div>
+
+      <!-- Template 16: Black & White Modern Digital Marketing -->
+      <div class="group bg-white rounded-2xl border-2 border-black p-4 flex flex-col hover:shadow-2xl hover:-translate-y-1 transition-all cursor-pointer relative" data-template-id="digital_marketing_bw">
+        <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-white mb-4 border border-gray-300 flex p-0 shadow-sm">
+          <div class="w-1/3 bg-black p-2 flex flex-col items-center">
+            <div class="w-6 h-8 rounded-t-full bg-neutral-700 mb-2 border border-white/50"></div>
+            <div class="w-full h-1 bg-white/40 mb-1"></div>
+            <div class="w-full h-1 bg-white/40"></div>
+          </div>
+          <div class="w-2/3 p-0 flex flex-col">
+            <div class="h-8 bg-gray-200 p-1.5 font-black text-[8px]">HANNA MORALES</div>
+            <div class="p-2 space-y-1">
+              <div class="h-1 w-full bg-gray-300"></div>
+              <div class="h-1 w-5/6 bg-gray-200"></div>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-between items-center px-1">
+          <div>
+            <h3 class="font-black text-lg text-black">B&W Digital Marketing</h3>
+            <p class="text-xs text-gray-600">Featured PDF Layout</p>
+          </div>
+          <button class="px-4 py-1.5 bg-black text-white rounded-lg text-xs font-bold group-hover:scale-105 transition-transform">
+            Select
+          </button>
+        </div>
+        <span class="absolute top-2 right-2 bg-amber-500 text-black text-[9px] font-black uppercase px-2 py-0.5 rounded-full shadow-xs">NEW PDF</span>
+      </div>
+
+      <!-- Template 17: Dual-Contrast Creative -->
+      <div class="group bg-white rounded-2xl border border-outline-variant p-4 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer" data-template-id="graphic_contrast">
+        <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-white mb-4 border border-gray-200 flex flex-col p-0 shadow-xs">
+          <div class="h-8 bg-amber-950 p-1 text-white text-[9px] font-bold">GRAPHIC DESIGN</div>
+          <div class="flex flex-1">
+            <div class="w-1/3 bg-amber-900/20 p-1.5"></div>
+            <div class="w-2/3 p-1.5 space-y-1">
+              <div class="h-1 w-full bg-gray-300"></div>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-between items-center px-1">
+          <div>
+            <h3 class="font-bold text-lg">Dual-Contrast Creative</h3>
+            <p class="text-xs text-gray-500">Color Blocked</p>
+          </div>
+          <button class="px-4 py-1.5 bg-primary-container text-on-primary-container rounded-lg text-xs font-bold group-hover:scale-105 transition-transform">
+            Select
+          </button>
+        </div>
+      </div>
+
+      <!-- Template 18: Minimal Arch Frame -->
+      <div class="group bg-white rounded-2xl border border-outline-variant p-4 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer" data-template-id="minimal_arch">
+        <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-white mb-4 border border-gray-200 p-3 flex flex-col shadow-xs">
+          <div class="flex items-center gap-2 border-b pb-2 mb-2">
+            <div class="w-5 h-5 rounded-full bg-gray-300"></div>
+            <div class="h-2 w-1/2 bg-gray-900 rounded"></div>
+          </div>
+          <div class="h-1.5 w-full bg-gray-200 rounded"></div>
+        </div>
+        <div class="flex justify-between items-center px-1">
+          <div>
+            <h3 class="font-bold text-lg">Minimal Arch Frame</h3>
+            <p class="text-xs text-gray-500">Circular Avatar Header</p>
+          </div>
+          <button class="px-4 py-1.5 bg-primary-container text-on-primary-container rounded-lg text-xs font-bold group-hover:scale-105 transition-transform">
+            Select
+          </button>
+        </div>
+      </div>
+
+      <!-- Template 19: Connected Timeline Dots -->
+      <div class="group bg-white rounded-2xl border border-outline-variant p-4 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer" data-template-id="timeline_dots">
+        <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-white mb-4 border border-gray-200 p-3 flex flex-col shadow-xs">
+          <div class="h-8 bg-slate-900 text-white p-1 text-[8px] font-bold rounded mb-2">TIMELINE</div>
+          <div class="border-l-2 border-emerald-500 pl-2 space-y-1">
+            <div class="h-1 w-full bg-gray-200"></div>
+          </div>
+        </div>
+        <div class="flex justify-between items-center px-1">
+          <div>
+            <h3 class="font-bold text-lg">Connected Timeline Dots</h3>
+            <p class="text-xs text-gray-500">Node Experience Tree</p>
+          </div>
+          <button class="px-4 py-1.5 bg-primary-container text-on-primary-container rounded-lg text-xs font-bold group-hover:scale-105 transition-transform">
+            Select
+          </button>
+        </div>
+      </div>
+
+      <!-- Template 20: Clean Editorial Luxury -->
+      <div class="group bg-white rounded-2xl border border-outline-variant p-4 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer" data-template-id="clean_editorial">
+        <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-stone-50 mb-4 border border-stone-200 p-3 flex flex-col text-center shadow-xs">
+          <div class="h-3 w-2/3 bg-stone-900 rounded mx-auto mb-1"></div>
+          <div class="h-1 w-1/3 bg-stone-400 rounded mx-auto mb-3"></div>
+          <div class="h-1.5 w-full bg-stone-200 rounded"></div>
+        </div>
+        <div class="flex justify-between items-center px-1">
+          <div>
+            <h3 class="font-bold text-lg">Clean Editorial Luxury</h3>
+            <p class="text-xs text-gray-500">High Fashion Typography</p>
+          </div>
+          <button class="px-4 py-1.5 bg-primary-container text-on-primary-container rounded-lg text-xs font-bold group-hover:scale-105 transition-transform">
+            Select
+          </button>
+        </div>
+      </div>
+
+      <!-- Template 21: Emaa Warner Gold Circle Header (Resume 2.pdf) -->
+      <div class="group bg-white rounded-2xl border-2 border-amber-600/60 p-4 flex flex-col hover:shadow-2xl hover:-translate-y-1 transition-all cursor-pointer relative" data-template-id="resume2_p2">
+        <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-white mb-4 border border-amber-200 p-3 flex flex-col shadow-xs">
+          <div class="flex items-center gap-3 border-b pb-2 mb-2">
+            <div class="w-7 h-7 rounded-full bg-neutral-900 border-2 border-amber-600 text-white text-[8px] font-black flex items-center justify-center">EW</div>
+            <div class="h-3 w-1/2 bg-amber-900 rounded"></div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 flex-1">
+            <div class="col-span-1 border-r pr-1 space-y-1">
+              <div class="h-1 w-full bg-gray-300"></div>
+            </div>
+            <div class="col-span-2 space-y-1">
+              <div class="h-1.5 w-full bg-gray-200"></div>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-between items-center px-1">
+          <div>
+            <h3 class="font-bold text-lg text-amber-950">Emaa Warner Gold</h3>
+            <p class="text-xs text-gray-500">Resume 2 Collection</p>
+          </div>
+          <button class="px-4 py-1.5 bg-amber-700 text-white rounded-lg text-xs font-bold group-hover:scale-105 transition-transform">
+            Select
+          </button>
+        </div>
+        <span class="absolute top-2 right-2 bg-amber-500 text-black text-[9px] font-black uppercase px-2 py-0.5 rounded-full shadow-xs">RESUME 2</span>
+      </div>
+
+      <!-- Template 22: Sarah Whitfield Registered Nurse (Resume 2.pdf) -->
+      <div class="group bg-white rounded-2xl border-2 border-sky-600/60 p-4 flex flex-col hover:shadow-2xl hover:-translate-y-1 transition-all cursor-pointer relative" data-template-id="resume2_p28">
+        <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-sky-50/50 mb-4 border border-sky-200 p-3 flex flex-col shadow-xs">
+          <div class="h-8 bg-sky-700 text-white rounded p-1.5 font-bold text-[9px] mb-2">REGISTERED NURSE</div>
+          <div class="h-2 w-full bg-sky-200 rounded mb-2"></div>
+        </div>
+        <div class="flex justify-between items-center px-1">
+          <div>
+            <h3 class="font-bold text-lg text-sky-950">Registered Nurse</h3>
+            <p class="text-xs text-gray-500">Resume 2 Healthcare</p>
+          </div>
+          <button class="px-4 py-1.5 bg-sky-700 text-white rounded-lg text-xs font-bold group-hover:scale-105 transition-transform">
+            Select
+          </button>
+        </div>
+        <span class="absolute top-2 right-2 bg-sky-500 text-white text-[9px] font-black uppercase px-2 py-0.5 rounded-full shadow-xs">RESUME 2</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 3: RESUME EDITOR ==================== -->
+  <div id="view-editor" class="hidden flex-grow flex h-[calc(100vh-64px)] overflow-hidden">
+    
+    <!-- Left Sidebar: Progress & Settings Controls -->
+    <aside class="hidden lg:flex flex-col gap-4 p-4 w-64 bg-surface-container-low border-r border-outline-variant overflow-y-auto ui-chrome">
+      <div class="mb-2">
+        <h2 class="text-lg font-black text-on-surface">Editor Navigation</h2>
+        <div class="mt-2 space-y-1">
+          <div class="flex justify-between text-xs text-on-surface-variant font-semibold">
+            <span>Completeness</span>
+            <span class="completion-text text-primary font-bold">65%</span>
+          </div>
+          <div class="w-full h-2 bg-outline-variant rounded-full overflow-hidden">
+            <div class="completion-bar h-full bg-primary-container transition-all" style="width: 65%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex flex-col gap-1.5">
+        <button data-tab="personal" class="editor-tab-btn flex items-center gap-3 px-3.5 py-2.5 bg-primary-container text-on-primary-container rounded-lg text-xs font-bold w-full text-left transition-all">
+          <span class="material-symbols-outlined text-[18px]">person</span> Personal Info
+        </button>
+        <button data-tab="summary" class="editor-tab-btn flex items-center gap-3 px-3.5 py-2.5 text-on-surface-variant hover:bg-secondary-container rounded-lg text-xs font-bold w-full text-left transition-all">
+          <span class="material-symbols-outlined text-[18px]">description</span> Summary
+        </button>
+        <button data-tab="experience" class="editor-tab-btn flex items-center gap-3 px-3.5 py-2.5 text-on-surface-variant hover:bg-secondary-container rounded-lg text-xs font-bold w-full text-left transition-all">
+          <span class="material-symbols-outlined text-[18px]">work</span> Experience
+        </button>
+        <button data-tab="education" class="editor-tab-btn flex items-center gap-3 px-3.5 py-2.5 text-on-surface-variant hover:bg-secondary-container rounded-lg text-xs font-bold w-full text-left transition-all">
+          <span class="material-symbols-outlined text-[18px]">school</span> Education
+        </button>
+        <button data-tab="skills" class="editor-tab-btn flex items-center gap-3 px-3.5 py-2.5 text-on-surface-variant hover:bg-secondary-container rounded-lg text-xs font-bold w-full text-left transition-all">
+          <span class="material-symbols-outlined text-[18px]">psychology</span> Skills
+        </button>
+        <button data-tab="custom" class="editor-tab-btn flex items-center gap-3 px-3.5 py-2.5 text-on-surface-variant hover:bg-secondary-container rounded-lg text-xs font-bold w-full text-left transition-all">
+          <span class="material-symbols-outlined text-[18px]">extension</span> Custom Sections
+        </button>
+      </nav>
+
+      <!-- Appearance Customizer -->
+      <div class="mt-4 pt-4 border-t border-outline-variant space-y-3">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-gray-500">Design Customizer</h3>
+        
+        <div class="space-y-1">
+          <label class="text-[11px] font-semibold text-gray-600">Template Style</label>
+          <select id="select-editor-template" class="w-full text-xs p-2 bg-white border border-gray-300 rounded-lg focus:outline-none focus:border-primary">
+            <option value="professional">Professional</option>
+            <option value="modern">Modern (2-Column)</option>
+            <option value="minimalist">Minimalist</option>
+            <option value="creative">Creative</option>
+            <option value="executive">Executive</option>
+            <option value="academic">Academic</option>
+            <option value="tech">Tech & Developer</option>
+            <option value="elegant">Elegant Luxury</option>
+            <option value="compact">Compact High-Density</option>
+            <option value="infographic">Infographic Visual</option>
+            <option value="bold_header">Bold Header Banner</option>
+            <option value="modern_split">Modern Split Panel</option>
+            <option value="startup">Startup Tech Lead</option>
+            <option value="corporate_slate">Corporate Slate & Gold</option>
+            <option value="minimal_grid">Minimal Numbered Grid</option>
+            <option value="digital_marketing_bw">B&W Digital Marketing (PDF Design)</option>
+            <option value="graphic_contrast">Dual-Contrast Creative</option>
+            <option value="minimal_arch">Minimal Arch Frame</option>
+            <option value="timeline_dots">Connected Timeline Dots</option>
+            <option value="clean_editorial">Clean Editorial Luxury</option>
+            <option value="resume2_p2">Emaa Warner (Resume 2 Gold Header)</option>
+            <option value="resume2_p28">Sarah Whitfield (Resume 2 Nurse Theme)</option>
+          </select>
+        </div>
+
+        <div class="space-y-1">
+          <label class="text-[11px] font-semibold text-gray-600">Theme Color</label>
+          <div class="flex gap-2">
+            <button class="color-swatch w-6 h-6 rounded-full bg-[#003fb1] hover:scale-110 transition-transform" data-color="#003fb1" title="Corporate Blue"></button>
+            <button class="color-swatch w-6 h-6 rounded-full bg-[#047857] hover:scale-110 transition-transform" data-color="#047857" title="Emerald"></button>
+            <button class="color-swatch w-6 h-6 rounded-full bg-[#7c3aed] hover:scale-110 transition-transform" data-color="#7c3aed" title="Purple"></button>
+            <button class="color-swatch w-6 h-6 rounded-full bg-[#be123c] hover:scale-110 transition-transform" data-color="#be123c" title="Rose"></button>
+            <button class="color-swatch w-6 h-6 rounded-full bg-[#1e293b] hover:scale-110 transition-transform" data-color="#1e293b" title="Slate"></button>
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <label class="text-[11px] font-semibold text-gray-600">Typography Font</label>
+          <select id="select-editor-font" class="w-full text-xs p-2 bg-white border border-gray-300 rounded-lg focus:outline-none focus:border-primary">
+            <option value="Inter">Inter (Sans-Serif)</option>
+            <option value="Source Serif 4">Source Serif (Classic)</option>
+            <option value="Outfit">Outfit (Modern)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-auto space-y-2">
+        <button id="btn-clear-data" class="w-full py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs rounded-lg transition-colors">
+          Clear All Fields
+        </button>
+        <button data-nav-target="export" class="btn-download-pdf w-full py-2.5 bg-primary text-white font-bold text-xs rounded-lg hover:bg-primary-container transition-colors shadow-sm flex items-center justify-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px]">download</span> Export & Download
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Editor Input Panel -->
+    <main class="flex-1 h-full overflow-y-auto bg-surface-container-lowest px-6 lg:px-12 py-8">
+      <div class="max-w-2xl mx-auto space-y-8">
+        
+        <!-- SECTION 1: PERSONAL INFO -->
+        <div id="editor-section-personal" class="editor-section space-y-6">
+          <div>
+            <h1 class="text-2xl font-black text-on-surface">Personal Information</h1>
+            <p class="text-sm text-on-surface-variant">Provide basic contact information for recruiters.</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <!-- Profile Photo Upload Field -->
+            <div class="col-span-2 p-4 bg-gray-50 border border-dashed border-gray-300 rounded-xl flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <div id="photo-preview-container" class="w-14 h-14 rounded-full bg-gray-200 border-2 border-primary/40 flex items-center justify-center overflow-hidden shrink-0 shadow-xs">
+                  <img id="photo-preview-img" src="" class="hidden w-full h-full object-cover" alt="Profile Preview" />
+                  <span id="photo-preview-icon" class="material-symbols-outlined text-gray-400 text-2xl">account_circle</span>
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-gray-800">Profile Photo</h4>
+                  <p class="text-[11px] text-gray-500">Upload a headshot photo for your resume templates.</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="file" id="input-photo-file" accept="image/*" class="hidden" />
+                <button type="button" id="btn-upload-photo" class="px-3.5 py-1.5 bg-primary text-white font-bold text-xs rounded-lg hover:bg-primary-container transition-colors flex items-center gap-1 shadow-xs">
+                  <span class="material-symbols-outlined text-[16px]">upload</span> Upload Photo
+                </button>
+                <button type="button" id="btn-remove-photo" class="hidden px-2.5 py-1.5 bg-red-50 text-red-600 font-semibold text-xs rounded-lg hover:bg-red-100 transition-colors">
+                  Remove
+                </button>
+              </div>
+            </div>
+
+            <div class="col-span-2 sm:col-span-2 space-y-1">
+              <label class="text-xs font-bold text-gray-700">Full Name</label>
+              <input id="input-fullName" type="text" placeholder="e.g. Jonathan Doe" class="w-full p-3 bg-white border border-gray-300 rounded-lg text-sm focus:border-primary focus:outline-none">
+            </div>
+            <div class="col-span-2 space-y-1">
+              <label class="text-xs font-bold text-gray-700">Professional Job Title</label>
+              <input id="input-jobTitle" type="text" placeholder="e.g. Senior Software Engineer" class="w-full p-3 bg-white border border-gray-300 rounded-lg text-sm focus:border-primary focus:outline-none">
+            </div>
+            <div class="col-span-2 sm:col-span-1 space-y-1">
+              <label class="text-xs font-bold text-gray-700">Email Address</label>
+              <input id="input-email" type="email" placeholder="jonathan.doe@example.com" class="w-full p-3 bg-white border border-gray-300 rounded-lg text-sm focus:border-primary focus:outline-none">
+            </div>
+            <div class="col-span-2 sm:col-span-1 space-y-1">
+              <label class="text-xs font-bold text-gray-700">Phone Number</label>
+              <input id="input-phone" type="tel" placeholder="+1 (555) 000-0000" class="w-full p-3 bg-white border border-gray-300 rounded-lg text-sm focus:border-primary focus:outline-none">
+            </div>
+            <div class="col-span-2 sm:col-span-1 space-y-1">
+              <label class="text-xs font-bold text-gray-700">City, State / Country</label>
+              <input id="input-location" type="text" placeholder="e.g. San Francisco, CA" class="w-full p-3 bg-white border border-gray-300 rounded-lg text-sm focus:border-primary focus:outline-none">
+            </div>
+            <div class="col-span-2 sm:col-span-1 space-y-1">
+              <label class="text-xs font-bold text-gray-700">Portfolio Website</label>
+              <input id="input-website" type="text" placeholder="e.g. https://myportfolio.dev" class="w-full p-3 bg-white border border-gray-300 rounded-lg text-sm focus:border-primary focus:outline-none">
+            </div>
+            <div class="col-span-2 space-y-1">
+              <label class="text-xs font-bold text-gray-700">LinkedIn Profile URL</label>
+              <input id="input-linkedin" type="text" placeholder="e.g. linkedin.com/in/jonathandoe" class="w-full p-3 bg-white border border-gray-300 rounded-lg text-sm focus:border-primary focus:outline-none">
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: SUMMARY -->
+        <div id="editor-section-summary" class="editor-section hidden space-y-6">
+          <div>
+            <h1 class="text-2xl font-black text-on-surface">Professional Summary</h1>
+            <p class="text-sm text-on-surface-variant">Write a short 2-4 sentence summary highlighting your top experience.</p>
+          </div>
+
+          <div class="space-y-2">
+            <label class="text-xs font-bold text-gray-700">Summary Text</label>
+            <textarea id="input-summary" rows="6" placeholder="Results-driven Senior Product Designer with 8+ years of experience leading cross-functional teams..." class="w-full p-3 bg-white border border-gray-300 rounded-lg text-sm focus:border-primary focus:outline-none leading-relaxed"></textarea>
+          </div>
+        </div>
+
+        <!-- SECTION 3: WORK EXPERIENCE -->
+        <div id="editor-section-experience" class="editor-section hidden space-y-6">
+          <div class="flex justify-between items-end">
+            <div>
+              <h1 class="text-2xl font-black text-on-surface">Work Experience</h1>
+              <p class="text-sm text-on-surface-variant">Add your career history starting with your current or most recent job.</p>
+            </div>
+            <button id="btn-add-experience" class="flex items-center gap-1.5 px-4 py-2 bg-primary-container text-on-primary-container font-bold text-xs rounded-lg hover:brightness-110 transition-all">
+              <span class="material-symbols-outlined text-[16px]">add</span> Add Entry
+            </button>
+          </div>
+
+          <div id="experience-list-container" class="space-y-4"></div>
+        </div>
+
+        <!-- SECTION 4: EDUCATION -->
+        <div id="editor-section-education" class="editor-section hidden space-y-6">
+          <div class="flex justify-between items-end">
+            <div>
+              <h1 class="text-2xl font-black text-on-surface">Education</h1>
+              <p class="text-sm text-on-surface-variant">List academic degrees, diplomas, or certifications.</p>
+            </div>
+            <button id="btn-add-education" class="flex items-center gap-1.5 px-4 py-2 bg-primary-container text-on-primary-container font-bold text-xs rounded-lg hover:brightness-110 transition-all">
+              <span class="material-symbols-outlined text-[16px]">add</span> Add Entry
+            </button>
+          </div>
+
+          <div id="education-list-container" class="space-y-4"></div>
+        </div>
+
+        <!-- SECTION 5: SKILLS -->
+        <div id="editor-section-skills" class="editor-section hidden space-y-6">
+          <div>
+            <h1 class="text-2xl font-black text-on-surface">Skills & Technologies</h1>
+            <p class="text-sm text-on-surface-variant">Add relevant technical skills, tools, and methodologies.</p>
+          </div>
+
+          <div class="flex gap-2">
+            <input id="input-new-skill" type="text" placeholder="Type a skill (e.g. React, Agile, Figma)..." class="flex-1 p-3 bg-white border border-gray-300 rounded-lg text-sm focus:border-primary focus:outline-none">
+            <button id="btn-add-skill" class="px-6 py-3 bg-primary text-white font-bold text-sm rounded-lg hover:bg-primary-container transition-all">
+              Add Skill
+            </button>
+          </div>
+
+          <div id="skills-chip-container" class="flex flex-wrap gap-2 pt-2"></div>
+        </div>
+
+        <!-- SECTION 6: CUSTOM SECTIONS -->
+        <div id="editor-section-custom" class="editor-section hidden space-y-6">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3">
+            <div>
+              <h1 class="text-2xl font-black text-on-surface">Custom Sections & Projects</h1>
+              <p class="text-sm text-on-surface-variant">Add extra sections like Projects, Certifications, Languages, or Awards.</p>
+            </div>
+            <button id="btn-add-custom" class="flex items-center gap-1.5 px-4 py-2 bg-primary-container text-on-primary-container font-bold text-xs rounded-lg hover:brightness-110 transition-all">
+              <span class="material-symbols-outlined text-[16px]">add</span> Add Section
+            </button>
+          </div>
+
+          <!-- Quick Preset Buttons -->
+          <div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant space-y-2">
+            <span class="text-xs font-bold text-gray-600 uppercase tracking-wider block">Quick Add Preset Sections:</span>
+            <div class="flex flex-wrap gap-2">
+              <button class="btn-preset-section px-3 py-1.5 bg-white border border-gray-300 hover:border-primary hover:text-primary font-semibold text-xs rounded-lg transition-all flex items-center gap-1" data-title="Projects" data-content="• E-Commerce Web App - Developed full-stack solution with real-time analytics&#10;• Mobile Design System - Created scalable Figma UI kit for 20+ designers">
+                🚀 + Projects
+              </button>
+              <button class="btn-preset-section px-3 py-1.5 bg-white border border-gray-300 hover:border-primary hover:text-primary font-semibold text-xs rounded-lg transition-all flex items-center gap-1" data-title="Certifications" data-content="AWS Certified Solutions Architect (2023) • Certified Scrum Master (CSM)">
+                📜 + Certifications
+              </button>
+              <button class="btn-preset-section px-3 py-1.5 bg-white border border-gray-300 hover:border-primary hover:text-primary font-semibold text-xs rounded-lg transition-all flex items-center gap-1" data-title="Languages" data-content="English (Native/Fluent) • Hindi (Native) • Spanish (Professional)">
+                🌐 + Languages
+              </button>
+              <button class="btn-preset-section px-3 py-1.5 bg-white border border-gray-300 hover:border-primary hover:text-primary font-semibold text-xs rounded-lg transition-all flex items-center gap-1" data-title="Awards & Honors" data-content="Employee of the Year (2023) • Best UI Design Award - Hackathon 2022">
+                🏆 + Awards
+              </button>
+            </div>
+          </div>
+
+          <div id="custom-list-container" class="space-y-4"></div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Right Panel: Real-time Live Preview -->
+    <section class="hidden xl:flex w-[620px] 2xl:w-[750px] bg-surface-dim p-8 flex-col items-center overflow-y-auto border-l border-outline-variant ui-chrome">
+      <div class="flex items-center justify-between w-full mb-4">
+        <span class="text-xs font-bold text-on-surface-variant flex items-center gap-2">
+          <span class="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse"></span>
+          Live Preview
+        </span>
+        <span id="save-status" class="text-xs font-semibold text-gray-500 opacity-0 transition-opacity">Saved</span>
+      </div>
+
+      <div class="w-full flex justify-center scale-[0.85] origin-top">
+        <div id="editor-live-preview" class="resume-shadow rounded-lg overflow-hidden border border-gray-300"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== VIEW 4: EXPORT & PRINT ==================== -->
+  <div id="view-export" class="hidden flex-grow bg-[#F9FAFB] p-6 md:p-10 flex flex-col items-center overflow-y-auto">
+    <!-- Success Banner -->
+    <div class="w-full max-w-4xl mb-8 bg-white border border-outline-variant p-5 flex items-center justify-between rounded-2xl shadow-sm ui-chrome">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+          <span class="material-symbols-outlined text-2xl">check_circle</span>
+        </div>
+        <div>
+          <h3 class="font-bold text-lg text-on-surface">Your Resume is Ready!</h3>
+          <p class="text-xs text-on-surface-variant">Download as PDF, export JSON backup, or print directly.</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button id="btn-direct-download-pdf" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition-all shadow-md flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[18px]">download</span> Download PDF File
+        </button>
+        <button id="btn-export-json" class="px-4 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-bold text-xs rounded-xl transition-colors flex items-center gap-1">
+          <span class="material-symbols-outlined text-[16px]">code</span> Export JSON
+        </button>
+        <button class="btn-download-pdf px-4 py-2.5 bg-gray-100 text-gray-800 hover:bg-gray-200 font-bold text-xs rounded-xl transition-all flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px]">print</span> Print / Browser PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Final A4 Document Display -->
+    <div class="w-full max-w-4xl flex justify-center">
+      <div id="export-live-preview" class="resume-shadow rounded-lg overflow-hidden border border-gray-300"></div>
+    </div>
+  </div>
+
+  <!-- ==================== GOOGLE AUTHENTICATION MODAL ==================== -->
+  <div id="google-auth-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-gray-200 relative animate-fadeIn space-y-6 text-center">
+      <button id="btn-close-google-modal" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 p-1 rounded-full">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+
+      <div class="space-y-2">
+        <div class="w-12 h-12 rounded-full bg-blue-50 text-primary flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+          </svg>
+        </div>
+        <h2 class="text-xl font-bold text-gray-900">Sign in to CareerCraft</h2>
+        <p class="text-xs text-gray-500">Access your saved resumes and auto-fill your profile details.</p>
+      </div>
+
+      <!-- Authentication Gate Notice -->
+      <div id="auth-gate-notice" class="hidden p-3 bg-amber-50 border border-amber-200 text-amber-900 rounded-xl text-xs font-bold flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-[18px] text-amber-600">lock</span>
+        <span id="auth-gate-notice-text">Authentication Required: Bina login kiye permission nahi hai. Google se Sign In karein!</span>
+      </div>
+
+      <!-- Real Google GIS Container Target -->
+      <div id="g_id_onload"
+           data-client_id="635676239873-gc7suigkr796er1q9nm45fcb4lbk07q6.apps.googleusercontent.com"
+           data-callback="handleGoogleSignInCredential"
+           data-auto_prompt="false">
+      </div>
+      <div id="google-gsi-button" class="flex justify-center"></div>
+
+      <!-- Custom Google Sign-In Action Button -->
+      <div class="space-y-3 pt-2 border-t border-gray-100">
+        <button id="btn-demo-google-login" class="w-full py-3 bg-white border border-gray-300 hover:border-gray-400 hover:bg-gray-50 text-gray-700 font-bold text-sm rounded-xl transition-all flex items-center justify-center gap-3 shadow-xs">
+          <svg class="w-5 h-5" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+          </svg>
+          Continue with Google
+        </button>
+
+        <div class="text-[11px] text-gray-400">
+          By signing in, you agree to our Terms of Service & Privacy Policy.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

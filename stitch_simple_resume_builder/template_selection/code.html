@@ -1,0 +1,340 @@
+<!DOCTYPE html><html lang="en" class="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">try{
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#606366",
+                    "on-primary-fixed": "#00174d",
+                    "surface": "#f9f9ff",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#434654",
+                    "surface-tint": "#1353d8",
+                    "surface-bright": "#f9f9ff",
+                    "error-container": "#ffdad6",
+                    "on-background": "#151c27",
+                    "surface-container-low": "#f0f3ff",
+                    "inverse-on-surface": "#ebf1ff",
+                    "on-tertiary-fixed": "#141b2b",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed-variant": "#44474a",
+                    "background": "#f9f9ff",
+                    "on-tertiary-container": "#d6dcf2",
+                    "on-primary-fixed-variant": "#003dab",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "primary-container": "#1a56db",
+                    "secondary-fixed": "#e0e2e6",
+                    "tertiary-container": "#5a6173",
+                    "surface-container-high": "#e2e8f8",
+                    "primary": "#003fb1",
+                    "secondary-fixed-dim": "#c4c7ca",
+                    "on-primary-container": "#d4dcff",
+                    "on-surface": "#151c27",
+                    "surface-container": "#e7eefe",
+                    "primary-fixed-dim": "#b5c4ff",
+                    "surface-variant": "#dce2f3",
+                    "outline-variant": "#c3c5d7",
+                    "outline": "#737686",
+                    "primary-fixed": "#dbe1ff",
+                    "inverse-primary": "#b5c4ff",
+                    "tertiary-fixed-dim": "#c0c6db",
+                    "on-tertiary-fixed-variant": "#404758",
+                    "tertiary": "#42495a",
+                    "on-secondary": "#ffffff",
+                    "surface-container-highest": "#dce2f3",
+                    "inverse-surface": "#2a313d",
+                    "surface-dim": "#d3daea",
+                    "secondary-container": "#dee0e4",
+                    "on-secondary-fixed": "#191c1f",
+                    "tertiary-fixed": "#dce2f7",
+                    "secondary": "#5c5f62",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "stack-sm": "8px",
+                    "stack-lg": "32px",
+                    "gutter": "24px",
+                    "margin-desktop": "40px",
+                    "container-max": "1280px",
+                    "base": "8px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    }catch(_e){}</script><meta charset="utf-8"></head><body class="bg-background font-body-md text-on-surface min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 flex justify-between items-center w-full px-margin-desktop h-16 bg-surface-container-lowest border-b border-outline-variant">
+<div class="flex items-center gap-stack-md">
+<span class="font-headline-md text-headline-md font-bold text-primary">CareerCraft</span>
+</div>
+<nav class="hidden md:flex items-center gap-stack-lg"><a class="text-secondary hover:text-primary transition-colors duration-200 font-body-md text-body-md" href="#">Home</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md" href="#">Templates</a>
+<a class="text-secondary hover:text-primary transition-colors duration-200 font-body-md text-body-md" href="#">Editor</a>
+<a class="text-secondary hover:text-primary transition-colors duration-200 font-body-md text-body-md" href="#">Export</a></nav>
+<div class="flex items-center gap-stack-md">
+<button class="px-4 py-2 text-primary font-label-md text-label-md hover:bg-surface-container-low transition-colors duration-200 rounded-lg">Log In</button>
+<button class="px-6 py-2 bg-primary-container text-on-primary-container font-label-md text-label-md rounded-lg active:scale-95 transition-transform">Build Resume</button>
+</div>
+</header>
+<main class="flex-grow container mx-auto px-margin-desktop py-stack-lg max-w-container-max">
+<!-- Breadcrumbs / Progress Header -->
+<div class="mb-stack-lg flex flex-col md:flex-row md:items-end justify-between gap-stack-md">
+<div>
+<h1 class="font-display text-display text-on-surface mb-2">Choose your template</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                    Select a layout that best reflects your professional brand. You can always change this later without losing your content.
+                </p>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg hover:bg-surface-container-high transition-all text-on-surface">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+<span class="font-label-md text-label-md">Filter</span>
+</button>
+<div class="h-10 w-px bg-outline-variant"></div>
+<div class="flex flex-col items-end">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Step 1 of 5</span>
+<div class="w-32 h-1.5 bg-secondary-container rounded-full mt-1 overflow-hidden">
+<div class="w-1/5 h-full bg-primary-container"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Template Categories (Sub-nav) -->
+<div class="flex flex-wrap gap-stack-sm mb-stack-lg">
+<button class="px-5 py-2 bg-primary-container text-on-primary-container rounded-full font-label-md text-label-md transition-all">All Templates</button>
+<button class="px-5 py-2 bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high rounded-full font-label-md text-label-md transition-all">Professional</button>
+<button class="px-5 py-2 bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high rounded-full font-label-md text-label-md transition-all">Creative</button>
+<button class="px-5 py-2 bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high rounded-full font-label-md text-label-md transition-all">Minimalist</button>
+<button class="px-5 py-2 bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high rounded-full font-label-md text-label-md transition-all">Academic</button>
+</div>
+<!-- Template Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter">
+<!-- Professional Template -->
+<div class="template-card group flex flex-col">
+<div class="relative aspect-[3/4] rounded-xl overflow-hidden border border-outline-variant bg-white mb-stack-md transition-all hover:shadow-xl hover:translate-y-[-4px]">
+<img class="w-full h-full object-cover" data-alt="A clean, highly structured professional resume template for a senior executive. The design features a two-column layout with a crisp white background, deep navy blue accents for section headers, and sophisticated serif typography. The lighting is bright and professional, suggesting a corporate minimalism aesthetic that communicates authority and attention to detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDG9UVc7f4gmKLeM6CnXUO0UOif2FWcp2kLO46lK5DySAQB_wI7Wn-5O3UTrEI8Fg0hquKB5YyoWDdiXDkWNXO9SL7dyHbfxRTQ0hZ-9UphHL3ojptZZ67luZJ-5Xnn0XsP-319wkXKJF36pKH_lTOhoWMKiY8V5SyWmPcLpsYrl3BJFI-QMJeV-ZqtZB8_2i3XKXhujioCf-kM15yiU8A73wfLQACuXNlcWuekrKdaCPfi2_xbk9p4ElvqYoiWJnuyFu8jfjaprII">
+<div class="template-overlay absolute inset-0 bg-primary/40 opacity-0 flex items-center justify-center transition-opacity duration-300 backdrop-blur-[2px]">
+<button class="bg-primary text-white px-6 py-3 rounded-full font-label-md text-label-md shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                            Select Professional
+                        </button>
+</div>
+<div class="absolute top-4 left-4">
+<span class="bg-on-surface text-white text-[10px] uppercase font-bold px-2 py-1 rounded">Popular</span>
+</div>
+</div>
+<div class="flex justify-between items-center px-2">
+<h3 class="font-headline-sm text-headline-sm">Professional</h3>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">zoom_in</span>
+</button>
+</div>
+</div>
+<!-- Creative Template -->
+<div class="template-card group flex flex-col">
+<div class="relative aspect-[3/4] rounded-xl overflow-hidden border border-outline-variant bg-white mb-stack-md transition-all hover:shadow-xl hover:translate-y-[-4px]">
+<img class="w-full h-full object-cover" data-alt="A bold and artistic creative resume template suitable for graphic designers. It features vibrant teal and coral geometric accents, a modern sans-serif typeface, and an asymmetrical layout that uses white space dynamically. The overall mood is energetic and innovative, presented in a clean studio lighting environment with a focus on contemporary design patterns." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeWBVbf-rtgmM7xJ5iu6k8qMzpGz2a0zlaMO9G5Oy1YvG16_nU0CZfWpG_QEeHdsatolMeePqXSfqbrwW8L7STnMME3TgpA-YNKJ_buafnBNUsKfw7EUKvuFhDBF4ypV3hkQiDtAPr5gGjkHsrFx7CDiALWPEvV4zCkANbjGnKqhWX483Rmim7NIE8A46bDo_sEeylRvo7Voz4W0oq3Hj18AHGriNGz3Fe8e-4OfvajavcrVpZTKan0r8Kht11_eMwLfYutWtqp_E">
+<div class="template-overlay absolute inset-0 bg-primary/40 opacity-0 flex items-center justify-center transition-opacity duration-300 backdrop-blur-[2px]">
+<button class="bg-primary text-white px-6 py-3 rounded-full font-label-md text-label-md shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                            Select Creative
+                        </button>
+</div>
+</div>
+<div class="flex justify-between items-center px-2">
+<h3 class="font-headline-sm text-headline-sm">Creative</h3>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">zoom_in</span>
+</button>
+</div>
+</div>
+<!-- Minimalist Template -->
+<div class="template-card group flex flex-col">
+<div class="relative aspect-[3/4] rounded-xl overflow-hidden border border-outline-variant bg-white mb-stack-md transition-all hover:shadow-xl hover:translate-y-[-4px]">
+<img class="w-full h-full object-cover" data-alt="A radical minimalist resume template with extreme focus on clarity and essential information. The design uses a single-column format, ample margins, and a monochromatic palette of soft grays and deep charcoal. The typography is a geometric sans-serif that feels modern and approachable. The aesthetic is calm, airy, and premium, resembling high-end editorial design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKQYKMrAAx28A8_OuEQqFNV5T67tso0D3CVZbBLJcR7YoQ-xo1ddqaR6bWR1b2zCBc7UVhGYMdz3l3W3PdQRny5Ea_FFFO0My7AwrbYPNKplJ7sLrDnHp0lF1jTx65KYZXiLGwUXGDBOMBu0Ter0rKGh17pOpT9_f8ksl1LYgN3-T67JgYMqhcZLLpdb6py7WuzYL9O3Q7yHRdaba_WM3oDLBnj97WYlJ_Kdo83CiAcmo060bbYre1QwEnsmhjcZfw0be8haeJND8">
+<div class="template-overlay absolute inset-0 bg-primary/40 opacity-0 flex items-center justify-center transition-opacity duration-300 backdrop-blur-[2px]">
+<button class="bg-primary text-white px-6 py-3 rounded-full font-label-md text-label-md shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                            Select Minimalist
+                        </button>
+</div>
+</div>
+<div class="flex justify-between items-center px-2">
+<h3 class="font-headline-sm text-headline-sm">Minimalist</h3>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-original-icon="zoom">zoom_in</span>
+</button>
+</div>
+</div>
+<!-- Academic Template -->
+<div class="template-card group flex flex-col">
+<div class="relative aspect-[3/4] rounded-xl overflow-hidden border border-outline-variant bg-white mb-stack-md transition-all hover:shadow-xl hover:translate-y-[-4px]">
+<img class="w-full h-full object-cover" data-alt="A traditional academic CV template designed for researchers and professors. It features a classic, information-dense layout with formal serif typography and subtle horizontal dividers in slate gray. The design exudes academic rigor and prestige, set against a pristine ivory-toned background. The lighting is soft and even, highlighting the structured hierarchy of publications and credentials." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBd2hG8E76VeQZhxvzoNBSn1Ex_xmv0EwvdZlzLRJjjnQXVAeBsSoE3mutjzc0-ElqzNt32LUPAbo4YjIzxWf2PDKqiljCp9skUPyti8oADx3T6MB90np3XkUfR3Lq-n4pHY5rK_Tc4tss-93XQe_jq5B7Y5JbK6Zo_I4TGJKDdRaGGL4aUTPRe5YDeY74z_cHQr1A5qAE8D1tFw8gTD7qIjUA90QzWM8yW1PE-SaksL1r02kO7J7DZhU6fDEMiR9FbTJmMYlCHwEo">
+<div class="template-overlay absolute inset-0 bg-primary/40 opacity-0 flex items-center justify-center transition-opacity duration-300 backdrop-blur-[2px]">
+<button class="bg-primary text-white px-6 py-3 rounded-full font-label-md text-label-md shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                            Select Academic
+                        </button>
+</div>
+</div>
+<div class="flex justify-between items-center px-2">
+<h3 class="font-headline-sm text-headline-sm">Academic</h3>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">zoom_in</span>
+</button>
+</div>
+</div>
+<!-- Modern Template -->
+<div class="template-card group flex flex-col">
+<div class="relative aspect-[3/4] rounded-xl overflow-hidden border border-outline-variant bg-white mb-stack-md transition-all hover:shadow-xl hover:translate-y-[-4px]">
+<img class="w-full h-full object-cover" data-alt="A sleek modern resume template featuring a subtle side-profile header and soft-rounded UI elements. The color palette includes sophisticated sage green and muted gold accents. The layout is balanced and uses high-end typography that blends traditional and modern styles. It feels premium and custom-made for tech-industry roles." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkHocEtDepiwbIEPGUoefr9MZ0j0NSgnKsbsUaVKPYHghpWFrSG8qszcXDfmEuxLGsz1IZaZpPB809AxrMCyq20qxmVLE6wGmCmaMLq0fNoLrs7_fjCYxNwJbJ3HggihFFZlhHA963GMcPad5rTf8n-ya2wLBvHlOkTfO_PlO5jOPFB_To-xyHS2TUD6wAoPOKcnJymj7we-q3_WEJ-5FHS0xwicTZvZZYIDJj2_1T6G525EP2RIaTfgY2PMRK4TSvqDmDoILzOQI">
+<div class="template-overlay absolute inset-0 bg-primary/40 opacity-0 flex items-center justify-center transition-opacity duration-300 backdrop-blur-[2px]">
+<button class="bg-primary text-white px-6 py-3 rounded-full font-label-md text-label-md shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                            Select Modern
+                        </button>
+</div>
+</div>
+<div class="flex justify-between items-center px-2">
+<h3 class="font-headline-sm text-headline-sm">Modern</h3>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">zoom_in</span>
+</button>
+</div>
+</div>
+<!-- Executive Template -->
+<div class="template-card group flex flex-col">
+<div class="relative aspect-[3/4] rounded-xl overflow-hidden border border-outline-variant bg-white mb-stack-md transition-all hover:shadow-xl hover:translate-y-[-4px]">
+<img class="w-full h-full object-cover" data-alt="A high-impact executive resume template with a dark, sophisticated header area and crisp white content sections. It uses premium sans-serif typography and thin gold dividers to denote high status and leadership experience. The overall visual is powerful yet refined, perfect for C-level job seekers looking to make an immediate impression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmc2BbCiWyvRSYjNPAnMCAN-BjB8FLXBtYnfa07ceTxlriuKs9L0Q4ysa8H_0jXndACSuOxFxg-Y9lZgbb3XoHcR3gFtqxNfg_pRbvHdem9FB7qPtLAzSu_AH1BNJTqTNf4bGcdR1NQGbKrdXmQ9E12okP2Xrpx8Of_bQTxVb3Xitnwz9q-Kj-1PvdkMd8DRV9y-mmgpM-_RNvzODW35oewBMYz3WAAeLqfJ2MAJSxitq4Y69ovYzFaZ-95uMmAGjpjkPPW99j6hY">
+<div class="template-overlay absolute inset-0 bg-primary/40 opacity-0 flex items-center justify-center transition-opacity duration-300 backdrop-blur-[2px]">
+<button class="bg-primary text-white px-6 py-3 rounded-full font-label-md text-label-md shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                            Select Executive
+                        </button>
+</div>
+</div>
+<div class="flex justify-between items-center px-2">
+<h3 class="font-headline-sm text-headline-sm">Executive</h3>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">zoom_in</span>
+</button>
+</div>
+</div>
+<!-- Tech Template -->
+<div class="template-card group flex flex-col">
+<div class="relative aspect-[3/4] rounded-xl overflow-hidden border border-outline-variant bg-white mb-stack-md transition-all hover:shadow-xl hover:translate-y-[-4px]">
+<img class="w-full h-full object-cover" data-alt="A tech-focused resume template with a data-driven aesthetic. It includes subtle visual charts for skills, a monospaced font for technical details, and a dark mode inspired color scheme with electric blue accents. The layout is optimized for readability by both human recruiters and automated tracking systems." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpP3RCjwb14vHkI0LHmj12sRiMhoZAstfot1btrwIoXwDGspi7GSyIvRs1C4wYK0R6BHZH-ZcMcC6kRhMibvpmB9TdxHvXKBEm1Z-OmL3Apxaj0uW7xjTtc-KAF9GfX7NVyHShbZJIGovy3FUIGw4dNe2Jyx1gpqtcfYq5YoszZHcMJ1AhTVRb6ofceC4m-KMfixWQs_vISzUHHfSKBrCGrNXe0VTQGo2V9AzBLs1S1mIIBv5tOOkAcDEwJfhqKo2Vo9ao1fDNEkI">
+<div class="template-overlay absolute inset-0 bg-primary/40 opacity-0 flex items-center justify-center transition-opacity duration-300 backdrop-blur-[2px]">
+<button class="bg-primary text-white px-6 py-3 rounded-full font-label-md text-label-md shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                            Select Tech
+                        </button>
+</div>
+</div>
+<div class="flex justify-between items-center px-2">
+<h3 class="font-headline-sm text-headline-sm">Tech</h3>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">zoom_in</span>
+</button>
+</div>
+</div>
+<!-- Blank Template -->
+<div class="template-card group flex flex-col h-full">
+<div class="relative aspect-[3/4] rounded-xl border-2 border-dashed border-outline-variant bg-surface-container-low mb-stack-md flex flex-col items-center justify-center gap-4 transition-all hover:bg-surface-container-high cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary text-[32px]">add</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Start from Scratch</span>
+</div>
+<div class="flex justify-between items-center px-2">
+<h3 class="font-headline-sm text-headline-sm">Custom</h3>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Actions -->
+<div class="fixed bottom-0 left-0 right-0 glass-header border-t border-outline-variant py-4 px-margin-desktop z-40">
+<div class="container mx-auto flex justify-between items-center max-w-container-max">
+<button class="flex items-center gap-2 text-secondary hover:text-primary transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined">arrow_back</span>
+                    Back
+                </button>
+<div class="flex gap-stack-md">
+<button class="px-6 py-2 border border-outline text-on-surface-variant rounded-lg font-label-md text-label-md hover:bg-white transition-all">Save for Later</button>
+<button class="px-8 py-2 bg-primary-container text-on-primary-container rounded-lg font-label-md text-label-md shadow-md active:scale-95 transition-all">Next: Personal Details</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-stack-lg border-t border-outline-variant bg-surface-container-highest flex flex-col md:flex-row justify-between items-center px-margin-desktop gap-stack-md mt-16">
+<div class="font-label-md text-label-md font-bold text-on-surface">CareerCraft</div>
+<div class="flex gap-gutter">
+<a class="text-on-surface-variant hover:text-primary transition-all font-body-sm text-body-sm" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-body-sm text-body-sm" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-body-sm text-body-sm" href="#">Help Center</a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-body-sm text-body-sm" href="#">Contact</a>
+</div>
+<div class="text-on-surface-variant font-body-sm text-body-sm">
+            © 2024 CareerCraft. All rights reserved.
+        </div>
+</footer>
+<script>
+        // Micro-interactions for template selection
+        const templateCards = document.querySelectorAll('.template-card');
+        
+        templateCards.forEach(card => {
+            card.addEventListener('click', () => {
+                // Remove selected state from others
+                templateCards.forEach(c => {
+                    const imgContainer = c.querySelector('.relative');
+                    if (imgContainer) imgContainer.classList.remove('ring-4', 'ring-primary', 'ring-offset-2');
+                });
+                
+                // Add selected state to this one
+                const imgContainer = card.querySelector('.relative');
+                if (imgContainer) imgContainer.classList.add('ring-4', 'ring-primary', 'ring-offset-2');
+            });
+        });
+
+        // Simple filtering logic (Visual only for this demo)
+        const filterButtons = document.querySelectorAll('.flex.flex-wrap button');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-primary-container', 'text-on-primary-container');
+                    b.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+                });
+                btn.classList.add('bg-primary-container', 'text-on-primary-container');
+                btn.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+            });
+        });
+    </script>
+
+</body></html>
